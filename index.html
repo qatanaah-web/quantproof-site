@@ -70,7 +70,7 @@ p { margin: 0; }
 @media (max-width: 720px) { .nav { display: none; } .bar .btn { margin-left: auto; } }
 
 /* hero */
-.hero { padding-block: 56px 40px; position: relative; overflow: hidden; }
+.hero { padding-block: 56px 28px; position: relative; overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .6; pointer-events: none; }
 .hero .inner { display: flex; flex-direction: column; gap: 22px; position: relative; }
 
@@ -103,14 +103,16 @@ h1:hover .ghost, h1.seen .ghost { transform: translate(0, 0); opacity: 0; animat
 .post q { font-size: 20px; font-weight: 500; quotes: "\201C" "\201D"; }
 .post cite { font-family: var(--mono); font-size: 13px; font-style: normal; color: var(--dim); }
 
-/* embedded posts */
-.posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; align-items: start; }
-.embed { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.embed .twitter-tweet { margin: 0 !important; }
+/* post slider */
+.sec.feed { padding-block: 8px 44px; }
+.sec.feed > .inner { gap: 14px; }
+.feedhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.feedhead > div:first-child { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-block: 18px; padding-left: max(var(--gutter-l), calc((100vw - 1080px) / 2 + var(--gutter-l))); padding-right: var(--gutter-r); scrollbar-width: thin; scrollbar-color: var(--line) transparent; align-items: flex-start; }
+.slide { flex: 0 0 min(86vw, 400px); scroll-snap-align: start; scroll-margin-left: max(var(--gutter-l), calc((100vw - 1080px) / 2 + var(--gutter-l))); max-height: 540px; overflow: hidden; border-radius: 16px; min-width: 0; }
+.slide .twitter-tweet { margin: 0 !important; }
 blockquote.twitter-tweet { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--state-b); border-radius: 16px; padding: 20px; color: var(--dim); font-size: 14px; }
-blockquote.twitter-tweet p { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.15; color: var(--paper); margin-bottom: 12px; }
-.cap { color: var(--dim); font-size: 15.5px; max-width: 52ch; }
-.cap b { color: var(--hazard); font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-right: 6px; }
+blockquote.twitter-tweet p { font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.18; color: var(--paper); margin-bottom: 12px; }
 
 /* marquee */
 .tape { border-block: 1px solid var(--line); background: var(--ink-2); overflow: hidden; }
@@ -189,7 +191,7 @@ footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column;
   <div class="inner">
     <a class="brand" href="#top">QUANTUM<i>PROOF</i></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#evidence">The posts</a>
+      <a href="#evidence">The timeline</a>
       <a href="#lab">The lab</a>
       <a href="#hour">First hour</a>
       <a href="#cert">Certificate</a>
@@ -233,6 +235,76 @@ footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column;
   </div>
 </header>
 
+<section class="sec feed" id="evidence">
+  <div class="inner">
+    <div class="feedhead">
+      <div>
+        <div class="tag">Live from the timeline &middot; Dec 2, 2026</div>
+        <h2>The day everyone went post-quantum</h2>
+      </div>
+      <div class="row">
+        <button type="button" class="btn small line" id="feedPrev" aria-label="Previous post">&larr;</button>
+        <button type="button" class="btn small line" id="feedPause" aria-pressed="false">Pause</button>
+        <button type="button" class="btn small line" id="feedNext" aria-label="Next post">&rarr;</button>
+      </div>
+    </div>
+  </div>
+  <div class="track" id="feedTrack" tabindex="0" aria-label="Posts about the post-quantum announcement">
+        <div class="slide">
+          <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-cards="hidden">
+            <p>Very important to upgrade your cryptography. Older protocols are no longer secure.</p>
+            &mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2128358091607642482">see the post</a>
+          </blockquote>
+        </div>
+        <div class="slide">
+          <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-cards="hidden">
+            <p>Ur btc is safe (for now) &#128514;</p>
+            &mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2128373091260633307">see the post</a>
+          </blockquote>
+        </div>
+        <div class="slide">
+          <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-cards="hidden" data-conversation="none">
+            <p>Asked whether Bitcoin is done for, Grok says no, not right now.</p>
+            &mdash; Grok (@grok) <a href="https://twitter.com/grok/status/2128368445200715848">see the post</a>
+          </blockquote>
+        </div>
+        <div class="slide">
+          <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-cards="hidden">
+            <p>Breaking: the NSA urges an immediate move to post-quantum cryptography.</p>
+            &mdash; Polymarket (@Polymarket) <a href="https://twitter.com/Polymarket/status/2128168608832291256">see the post</a>
+          </blockquote>
+        </div>
+        <div class="slide">
+          <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-cards="hidden">
+            <p>A few quick takeaways on the NSA doubling down on post-quantum.</p>
+            &mdash; nic carter (@nic_carter) <a href="https://twitter.com/nic_carter/status/2128185222915060062">see the post</a>
+          </blockquote>
+        </div>
+        <div class="slide">
+          <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-cards="hidden">
+            <p>The NSA is urging national security systems to speed up the move to post-quantum cryptography.</p>
+            &mdash; OSINTdefender (@sentdefender) <a href="https://twitter.com/sentdefender/status/2128297968604197285">see the post</a>
+          </blockquote>
+        </div>
+        <div class="slide">
+          <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-cards="hidden">
+            <p>The NSA just issued an urgent warning, and it cites AI labs.</p>
+            &mdash; Chubby (@kimmonismus) <a href="https://twitter.com/kimmonismus/status/2128201382964453580">see the post</a>
+          </blockquote>
+        </div>
+        <div class="slide">
+          <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-cards="hidden">
+            <p>The NSA made post-quantum encryption a priority this morning. Is a breakthrough coming?</p>
+            &mdash; Markets &amp; Mayhem (@Mayhem4Markets) <a href="https://twitter.com/Mayhem4Markets/status/2128179117736501429">see the post</a>
+          </blockquote>
+        </div>
+  </div>
+  <div class="inner">
+    <p class="dim">Real posts, shown by X. Nobody who wrote them has anything to do with this page or this coin.</p>
+  </div>
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</section>
+
 <div class="tape" aria-hidden="true">
   <div>
     <span>Upgrade your cryptography</span><b>Qubits warming up</b><span>Both safe and not safe</span><b>Do not observe the chart</b><span>Post-quantum since 9:19 PM</span><b>Lattices, apparently</b><span>Your uncle's Facebook is fine</span><b>Schr&ouml;dinger's bag</b><span>Safe (for now)</span>
@@ -240,31 +312,6 @@ footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column;
   </div>
 </div>
 
-<section class="sec" id="evidence">
-  <div class="inner">
-    <div class="tag">The evidence</div>
-    <h2>Two posts, one hour, zero calm</h2>
-
-    <div class="posts">
-      <div class="embed">
-        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none">
-          <p>Very important to upgrade your cryptography. Older protocols are no longer secure.</p>
-          &mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2128358091607642482">December 3, 2026</a>
-        </blockquote>
-        <p class="cap"><b>Exhibit A.</b> The timeline's response: same lock, more stickers that say "quantum".</p>
-      </div>
-      <div class="embed">
-        <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
-          <p>Ur btc is safe (for now) &#128514;</p>
-          &mdash; Elon Musk (@elonmusk) <a href="https://twitter.com/elonmusk/status/2128373091260633307">December 3, 2026</a>
-        </blockquote>
-        <p class="cap"><b>Exhibit B.</b> One hour later. "For now" is doing a lot of work in that sentence. We built a coin on it.</p>
-      </div>
-    </div>
-    <p class="dim">These are the real posts, shown by X. Nobody named in them has anything to do with this page.</p>
-    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-  </div>
-</section>
 
 <section class="sec" id="lab">
   <div class="inner">
@@ -504,6 +551,26 @@ footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column;
       try { cv.toBlob(function (b) { if (!b) return; var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'quantum-proof-certificate.png'; document.body.appendChild(a); a.click(); a.remove(); }, 'image/png'); } catch (e) {}
     });
     draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  })();
+
+  // Post slider: advances one post every few seconds; pauses on hover, focus, touch, or the Pause button.
+  (function () {
+    var tr = document.getElementById('feedTrack'), pauseBtn = document.getElementById('feedPause'), held = false, userPaused = false;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step(dir) {
+      var first = tr.querySelector('.slide'); if (!first) return;
+      var w = first.getBoundingClientRect().width + 18, max = tr.scrollWidth - tr.clientWidth;
+      if (dir > 0 && tr.scrollLeft >= max - 4) tr.scrollTo({ left: 0 });
+      else if (dir < 0 && tr.scrollLeft <= 4) tr.scrollTo({ left: max });
+      else tr.scrollBy({ left: dir * w });
+    }
+    document.getElementById('feedNext').addEventListener('click', function () { step(1); });
+    document.getElementById('feedPrev').addEventListener('click', function () { step(-1); });
+    pauseBtn.addEventListener('click', function () { userPaused = !userPaused; pauseBtn.textContent = userPaused ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-pressed', String(userPaused)); });
+    ['pointerenter', 'focusin', 'touchstart'].forEach(function (e) { tr.addEventListener(e, function () { held = true; }, { passive: true }); });
+    ['pointerleave', 'focusout', 'touchend'].forEach(function (e) { tr.addEventListener(e, function () { held = false; }, { passive: true }); });
+    if (still) { userPaused = true; pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-pressed', 'true'); }
+    setInterval(function () { if (!held && !userPaused && !document.hidden) step(1); }, 4500);
   })();
 
   // Headline: tapping "observes" it on touch screens (hover does it on desktop).
