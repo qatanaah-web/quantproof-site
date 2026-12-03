@@ -103,6 +103,42 @@ h1:hover .ghost, h1.seen .ghost { transform: translate(0, 0); opacity: 0; animat
 .post q { font-size: 20px; font-weight: 500; quotes: "\201C" "\201D"; }
 .post cite { font-family: var(--mono); font-size: 13px; font-style: normal; color: var(--dim); }
 
+/* exhibits */
+.exhibit { margin: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.exhibit.flip .art { order: 2; }
+.exhibit .art svg { display: block; width: 100%; height: auto; }
+.exhibit .say { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; min-width: 0; }
+.exhibit .lbl { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--hazard); }
+.exhibit blockquote { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(22px, 3.3vw, 36px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.exhibit blockquote::before { content: "\201C"; color: var(--state-b); }
+.exhibit blockquote::after { content: "\201D"; color: var(--state-a); }
+.exhibit figcaption { color: var(--dim); font-size: 15.5px; max-width: 52ch; }
+@media (max-width: 760px) { .exhibit { grid-template-columns: minmax(0, 1fr); } .exhibit.flip .art { order: 0; } }
+.s-bg { fill: var(--ink-2); }
+.s-lock { fill: #8a8fb5; stroke: var(--paper); stroke-width: 3; }
+.s-shackle { fill: none; stroke: var(--paper); stroke-width: 12; stroke-linecap: round; }
+.s-hole { fill: var(--ink); }
+.s-crack { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.s-a { fill: var(--state-a); } .s-b { fill: var(--state-b); } .s-y { fill: var(--hazard); }
+.s-tx { font: 800 15px var(--display); fill: var(--ink); text-anchor: middle; }
+.s-stamp { fill: none; stroke: var(--state-b); stroke-width: 3; }
+.s-stx { font: 500 14px var(--mono); fill: var(--state-b); text-anchor: middle; letter-spacing: .1em; }
+.s-box { fill: #2a3170; stroke: var(--paper); stroke-width: 3; }
+.s-flap { fill: #1f2558; stroke: var(--paper); stroke-width: 3; stroke-linejoin: round; }
+.s-safe { font: 800 44px var(--display); fill: var(--state-a); text-anchor: middle; }
+.s-note { font: 500 17px var(--mono); fill: var(--ink); text-anchor: middle; }
+.s-cat { fill: var(--ink); stroke: var(--paper); stroke-width: 3; stroke-linejoin: round; }
+.s-eye { fill: var(--hazard); } .s-pupil { fill: var(--ink); }
+.s-coin { fill: var(--hazard); stroke: var(--paper); stroke-width: 3; }
+.s-btc { font: 800 28px var(--display); fill: var(--ink); text-anchor: middle; }
+.s-emoji { font-size: 44px; text-anchor: middle; }
+.wobble { transform-origin: 160px 208px; animation: wob 2.6s ease-in-out infinite; }
+.peek { animation: peek 4s ease-in-out infinite; }
+.coin { transform-origin: 60px 58px; animation: bob 3s ease-in-out infinite; }
+@keyframes wob { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes peek { 0%, 55%, 100% { transform: translateY(0); } 70%, 85% { transform: translateY(26px); } }
+@keyframes bob { 50% { transform: translateY(8px) rotate(10deg); } }
+
 /* marquee */
 .tape { border-block: 1px solid var(--line); background: var(--ink-2); overflow: hidden; }
 .tape div { display: flex; gap: 40px; width: max-content; padding-block: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); animation: slide 38s linear infinite; }
@@ -171,7 +207,7 @@ footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column;
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  h1 .ghost, .both span, .tape div { animation: none; }
+  h1 .ghost, .both span, .tape div, .wobble, .peek, .coin { animation: none; }
   h1 .ghost { transition: none; }
 }
 </style>
@@ -180,6 +216,7 @@ footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column;
   <div class="inner">
     <a class="brand" href="#top">QUANTUM<i>PROOF</i></a>
     <nav class="nav" aria-label="Sections">
+      <a href="#evidence">The posts</a>
       <a href="#lab">The lab</a>
       <a href="#hour">First hour</a>
       <a href="#cert">Certificate</a>
@@ -220,15 +257,6 @@ footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column;
       <a class="btn line" href="#lab">Run the tests</a>
     </div>
 
-    <div class="post">
-      <q>Very important to upgrade your cryptography. Older protocols are no longer secure.</q>
-      <cite>Elon Musk on X, Dec 2, 2026, 9:18 PM PT, linking an NSA press release &middot; <a href="https://x.com/elonmusk/status/2128358091607642482">see the post</a> &middot; not affiliated with this page</cite>
-    </div>
-    <div class="post">
-      <q>Ur btc is safe (for now) &#128514;</q>
-      <cite>Elon Musk on X, one hour later, quoting Grok telling someone their Bitcoin is fine until a quantum computer that doesn't exist yet shows up &middot; <a href="https://x.com/elonmusk/status/2128373091260633307">see the post</a> &middot; not affiliated with this page</cite>
-    </div>
-    <p class="dim">"For now" is doing a lot of work in that sentence. We built a coin on it.</p>
   </div>
 </header>
 
@@ -238,6 +266,66 @@ footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column;
     <span>Upgrade your cryptography</span><b>Qubits warming up</b><span>Both safe and not safe</span><b>Do not observe the chart</b><span>Post-quantum since 9:19 PM</span><b>Lattices, apparently</b><span>Your uncle's Facebook is fine</span><b>Schr&ouml;dinger's bag</b><span>Safe (for now)</span>
   </div>
 </div>
+
+<section class="sec" id="evidence">
+  <div class="inner">
+    <div class="tag">The evidence</div>
+    <h2>Two posts, one hour, zero calm</h2>
+
+    <figure class="exhibit">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 320 240" role="presentation">
+          <rect x="0" y="0" width="320" height="240" rx="18" class="s-bg"/>
+          <g class="wobble">
+            <path d="M118 112 V84 a42 42 0 0 1 84 0 V112" class="s-shackle"/>
+            <rect x="92" y="108" width="136" height="100" rx="14" class="s-lock"/>
+            <circle cx="160" cy="150" r="13" class="s-hole"/>
+            <rect x="154" y="154" width="12" height="28" rx="5" class="s-hole"/>
+            <path d="M104 124 l16 10 M210 190 l-18 -6 M112 196 l10 -12" class="s-crack"/>
+          </g>
+          <g transform="rotate(-14 86 70)"><rect x="34" y="52" width="104" height="34" rx="6" class="s-a"/><text x="86" y="75" class="s-tx">QUANTUM</text></g>
+          <g transform="rotate(11 246 64)"><rect x="196" y="46" width="104" height="34" rx="6" class="s-b"/><text x="248" y="69" class="s-tx">QUANTUM</text></g>
+          <g transform="rotate(-6 250 188)"><rect x="200" y="170" width="104" height="34" rx="6" class="s-y"/><text x="252" y="193" class="s-tx">QUANTUM</text></g>
+          <g transform="rotate(8 70 190)"><rect x="22" y="174" width="96" height="30" rx="6" class="s-stamp"/><text x="70" y="195" class="s-stx">UPGRADED</text></g>
+        </svg>
+      </div>
+      <div class="say">
+        <span class="lbl">Exhibit A &middot; 9:18 PM PT</span>
+        <blockquote>Very important to upgrade your cryptography. Older protocols are no longer secure.</blockquote>
+        <figcaption>Elon Musk on X, linking an NSA press release. The timeline's upgrade, pictured: same lock, more stickers.</figcaption>
+        <a class="btn small line" href="https://x.com/elonmusk/status/2128358091607642482">See the post</a>
+      </div>
+    </figure>
+
+    <figure class="exhibit flip">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 320 240" role="presentation">
+          <rect x="0" y="0" width="320" height="240" rx="18" class="s-bg"/>
+          <path d="M70 128 L44 96 H150 L160 128 Z" class="s-flap"/>
+          <path d="M250 128 L276 96 H170 L160 128 Z" class="s-flap"/>
+          <g class="peek">
+            <path d="M118 128 V96 l14 16 h56 l14 -16 V128 Z" class="s-cat"/>
+            <ellipse cx="143" cy="118" rx="7" ry="8" class="s-eye"/><ellipse cx="177" cy="118" rx="7" ry="8" class="s-eye"/>
+            <ellipse cx="143" cy="119" rx="2.5" ry="6" class="s-pupil"/><ellipse cx="177" cy="119" rx="2.5" ry="6" class="s-pupil"/>
+          </g>
+          <rect x="70" y="128" width="180" height="88" rx="6" class="s-box"/>
+          <text x="160" y="184" class="s-safe">SAFE</text>
+          <g transform="rotate(9 250 208)"><rect x="200" y="190" width="104" height="40" class="s-y"/><text x="252" y="216" class="s-note">(for now)</text></g>
+          <g class="coin"><circle cx="60" cy="58" r="24" class="s-coin"/><text x="60" y="68" class="s-btc">&#8383;</text></g>
+          <text x="268" y="70" class="s-emoji">&#128514;</text>
+        </svg>
+      </div>
+      <div class="say">
+        <span class="lbl">Exhibit B &middot; one hour later</span>
+        <blockquote>Ur btc is safe (for now) &#128514;</blockquote>
+        <figcaption>Elon Musk on X, quoting Grok telling someone their Bitcoin is fine until a quantum computer that doesn't exist yet shows up. "For now" is doing a lot of work. We built a coin on it.</figcaption>
+        <a class="btn small line" href="https://x.com/elonmusk/status/2128373091260633307">See the post</a>
+      </div>
+    </figure>
+
+    <p class="dim">Drawings are ours. Neither post, nor anyone named in them, has anything to do with this page.</p>
+  </div>
+</section>
 
 <section class="sec" id="lab">
   <div class="inner">
