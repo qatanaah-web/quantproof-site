@@ -108,8 +108,8 @@ h1:hover .ghost, h1.seen .ghost { transform: translate(0, 0); opacity: 0; animat
 .sec.feed > .inner { gap: 14px; }
 .feedhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .feedhead > div:first-child { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-block: 18px; padding-left: max(var(--gutter-l), calc((100vw - 1080px) / 2 + var(--gutter-l))); padding-right: var(--gutter-r); scrollbar-width: thin; scrollbar-color: var(--line) transparent; align-items: flex-start; }
-.slide { flex: 0 0 min(86vw, 400px); scroll-snap-align: start; scroll-margin-left: max(var(--gutter-l), calc((100vw - 1080px) / 2 + var(--gutter-l))); max-height: 540px; overflow: hidden; border-radius: 16px; min-width: 0; }
+.track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-block: 18px; padding-left: max(var(--gutter-l), calc((100% - 1080px) / 2 + var(--gutter-l))); padding-right: var(--gutter-r); scroll-padding-left: max(var(--gutter-l), calc((100% - 1080px) / 2 + var(--gutter-l))); scrollbar-width: thin; scrollbar-color: var(--line) transparent; align-items: flex-start; }
+.slide { flex: 0 0 min(86vw, 400px); scroll-snap-align: start; max-height: 540px; overflow: hidden; border-radius: 16px; min-width: 0; }
 .slide .twitter-tweet { margin: 0 !important; }
 blockquote.twitter-tweet { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--state-b); border-radius: 16px; padding: 20px; color: var(--dim); font-size: 14px; }
 blockquote.twitter-tweet p { font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.18; color: var(--paper); margin-bottom: 12px; }
@@ -570,7 +570,12 @@ footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column;
     ['pointerenter', 'focusin', 'touchstart'].forEach(function (e) { tr.addEventListener(e, function () { held = true; }, { passive: true }); });
     ['pointerleave', 'focusout', 'touchend'].forEach(function (e) { tr.addEventListener(e, function () { held = false; }, { passive: true }); });
     if (still) { userPaused = true; pauseBtn.textContent = 'Play'; pauseBtn.setAttribute('aria-pressed', 'true'); }
-    setInterval(function () { if (!held && !userPaused && !document.hidden) step(1); }, 4500);
+    // Only run while the slider is on screen, so visitors always arrive at the first post.
+    var onScreen = false, started = false;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting && es[0].intersectionRatio >= 0.5; if (onScreen && !started) { started = true; tr.scrollTo({ left: 0, behavior: 'auto' }); } }, { threshold: [0, 0.5, 1] }).observe(tr);
+    else onScreen = true;
+    window.addEventListener('load', function () { if (!started) tr.scrollTo({ left: 0, behavior: 'auto' }); });
+    setInterval(function () { if (onScreen && !held && !userPaused && !document.hidden) step(1); }, 2600);
   })();
 
   // Headline: tapping "observes" it on touch screens (hover does it on desktop).
