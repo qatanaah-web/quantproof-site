@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quantum Proof</title>
+<meta name="description" content="The timeline was told to upgrade its cryptography. It added the word &quot;quantum&quot; to everything. So did we. A parody memecoin on Solana.">
+<meta name="theme-color" content="#0b0e2a">
+<link rel="canonical" href="https://quantproof.us/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230b0e2a%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22%2353e0ff%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22%23ff62cf%22%20style%3D%22mix-blend-mode%3Ascreen%22%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantproof.us/">
+<meta property="og:title" content="Quantum Proof">
+<meta property="og:description" content="The timeline was told to upgrade its cryptography. It added the word &quot;quantum&quot; to everything. So did we. A parody memecoin on Solana.">
+<meta property="og:image" content="https://quantproof.us/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quantum Proof">
+<meta name="twitter:description" content="The timeline was told to upgrade its cryptography. It added the word &quot;quantum&quot; to everything. So did we. A parody memecoin on Solana.">
+<meta name="twitter:image" content="https://quantproof.us/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky bar with the contract always one tap away; a hero whose headline sits in two
+   states at once; then a bento of toys, a timeline, how to buy, and a blunt FAQ. One loud thing: the headline. */
+:root {
+  color-scheme: dark;
+  --ink: #0b0e2a;
+  --ink-2: #0f1336;
+  --panel: #141a44;
+  --line: #2b3470;
+  --paper: #eef0ff;
+  --dim: #a3abd9;
+  --state-a: #53e0ff;
+  --state-b: #ff62cf;
+  --hazard: #ffd84a;
+  --display: "Unbounded", "Arial Black", Impact, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "DM Mono", Consolas, "Courier New", monospace;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+}
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--paper); font-family: var(--body); font-size: 17px; line-height: 1.55; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+.inner { max-width: 1080px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+a { color: var(--state-a); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, h1:focus-visible { outline: 2px solid var(--hazard); outline-offset: 3px; }
+p { margin: 0; }
+.dim { color: var(--dim); }
+.tag { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--hazard); }
+
+/* sticky bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--ink) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar .inner { display: flex; align-items: center; gap: 14px; padding-block: 10px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 14px; letter-spacing: -.01em; color: var(--paper); text-decoration: none; white-space: nowrap; }
+.brand i { font-style: normal; color: var(--state-b); }
+.nav { display: flex; gap: 18px; margin-left: auto; font-size: 14px; }
+.nav a { color: var(--dim); text-decoration: none; }
+.nav a:hover { color: var(--paper); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--hazard); color: var(--ink); border: 0; border-radius: 999px; padding: 11px 20px; font: 600 15px var(--body); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { filter: brightness(1.08); }
+.btn.line { background: transparent; color: var(--paper); border: 1px solid var(--line); }
+.btn.small { padding: 8px 14px; font-size: 13.5px; }
+@media (max-width: 720px) { .nav { display: none; } .bar .btn { margin-left: auto; } }
+
+/* hero */
+.hero { padding-block: 56px 40px; position: relative; overflow: hidden; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .6; pointer-events: none; }
+.hero .inner { display: flex; flex-direction: column; gap: 22px; position: relative; }
+
+.live { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; max-width: 720px; }
+.live div { background: var(--ink-2); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.live span { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.live b { font-family: var(--mono); font-weight: 500; font-size: 17px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.live b.on { color: var(--state-a); }
+
+.cert { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 22px; align-items: start; }
+.cert .ctl { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cert canvas { width: 100%; height: auto; aspect-ratio: 1200 / 675; border: 1px solid var(--line); border-radius: 18px; background: var(--ink-2); display: block; }
+@media (max-width: 600px) { .live { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .cert { grid-template-columns: minmax(0, 1fr); } }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 12.5vw, 136px); line-height: .9; letter-spacing: -.035em; margin: 0; position: relative; cursor: default; }
+h1 .ghost { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; transition: transform .25s ease, opacity .25s ease; }
+h1 .a { color: var(--state-a); transform: translate(-7px, -3px); animation: driftA 3.2s ease-in-out infinite alternate; }
+h1 .b { color: var(--state-b); transform: translate(7px, 3px); animation: driftB 2.7s ease-in-out infinite alternate; }
+h1:hover .ghost, h1.seen .ghost { transform: translate(0, 0); opacity: 0; animation: none; }
+@keyframes driftA { to { transform: translate(-11px, 2px); } }
+@keyframes driftB { to { transform: translate(10px, -4px); } }
+.lede { font-size: clamp(18px, 2.4vw, 22px); max-width: 46ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.ca { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; max-width: 720px; }
+.ca .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.ca code { font-family: var(--mono); font-size: clamp(12px, 2.9vw, 15px); color: var(--paper); overflow-wrap: anywhere; flex: 1 1 260px; min-width: 0; user-select: all; }
+
+.post { border-left: 3px solid var(--state-b); padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 8px; max-width: 720px; }
+.post q { font-size: 20px; font-weight: 500; quotes: "\201C" "\201D"; }
+.post cite { font-family: var(--mono); font-size: 13px; font-style: normal; color: var(--dim); }
+
+/* marquee */
+.tape { border-block: 1px solid var(--line); background: var(--ink-2); overflow: hidden; }
+.tape div { display: flex; gap: 40px; width: max-content; padding-block: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); animation: slide 38s linear infinite; }
+.tape b { color: var(--state-a); font-weight: 500; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* sections */
+.sec { padding-block: 64px 0; }
+.sec .inner { display: flex; flex-direction: column; gap: 22px; }
+.sec:last-of-type { padding-bottom: 64px; }
+h2 { font-family: var(--display); font-weight: 500; font-size: clamp(24px, 4.6vw, 40px); line-height: 1.08; letter-spacing: -.02em; margin: 0; text-wrap: balance; max-width: 20ch; }
+.sub { color: var(--dim); max-width: 60ch; }
+
+/* bento */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.cell { grid-column: span 6; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cell.wide { grid-column: span 12; }
+.cell.third { grid-column: span 4; }
+.cell h3 { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 0; color: var(--dim); }
+.cell.ok h3 { color: var(--state-a); }
+.cell.bad h3 { color: var(--state-b); }
+.cell ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; }
+.stat { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.05; }
+@media (max-width: 820px) { .cell, .cell.third { grid-column: span 12; } }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+input[type="text"] { flex: 1 1 200px; min-width: 0; background: var(--ink); color: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px; font: 500 16px var(--mono); }
+input::placeholder { color: var(--dim); opacity: .8; }
+.readout { font-family: var(--mono); font-size: 14.5px; min-height: 3.2em; border-top: 1px dashed var(--line); padding-top: 14px; margin-top: auto; }
+.readout b { color: var(--hazard); font-weight: 500; }
+.both { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 9vw, 76px); line-height: 1; position: relative; height: 1.05em; }
+.both span { position: absolute; left: 0; top: 0; }
+.both .yes { color: var(--state-a); animation: flick .5s steps(2) infinite; }
+.both .no { color: var(--state-b); animation: flick .5s steps(2) infinite reverse; }
+.both.done span { animation: none; opacity: 0; }
+.both.done .pick { opacity: 1; }
+@keyframes flick { 50% { opacity: .08; } }
+
+/* timeline */
+ol.log { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 32px; }
+ol.log li { display: grid; grid-template-columns: 78px 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); }
+ol.log time { font-family: var(--mono); font-size: 13px; color: var(--state-a); font-variant-numeric: tabular-nums; padding-top: 3px; }
+
+/* how to buy */
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+ol.steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+ol.steps li::before { content: "Step " counter(s); font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--hazard); }
+ol.steps strong { font-size: 18px; font-weight: 600; }
+ol.steps span { color: var(--dim); font-size: 15.5px; }
+
+/* faq */
+.faq { display: flex; flex-direction: column; max-width: 760px; }
+details { border-top: 1px solid var(--line); padding: 16px 0; }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--mono); color: var(--state-a); }
+details[open] summary::after { content: "\2212"; }
+details p { color: var(--dim); margin-top: 10px; max-width: 62ch; }
+
+.warn { border: 1px solid var(--hazard); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+.warn strong { color: var(--hazard); font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+
+footer { border-top: 1px solid var(--line); background: var(--ink-2); }
+footer .inner { padding-block: 28px 36px; display: flex; flex-direction: column; gap: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  h1 .ghost, .both span, .tape div { animation: none; }
+  h1 .ghost { transition: none; }
+}
+</style>
+
+<div class="bar">
+  <div class="inner">
+    <a class="brand" href="#top">QUANTUM<i>PROOF</i></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#lab">The lab</a>
+      <a href="#hour">First hour</a>
+      <a href="#cert">Certificate</a>
+      <a href="#buy">How to buy</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="https://pump.fun/coin/5c5BnvTXEK5wRygmNYku65wMAKfKxXJvACFjdU1dpump">Buy on pump.fun</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="inner">
+    <div class="tag">Emergency upgrade notice &middot; a memecoin &middot; a parody</div>
+    <h1 id="headline" tabindex="0" aria-label="Quantum Proof">
+      QUANTUM PROOF
+      <span class="ghost a" aria-hidden="true">QUANTUM PROOF</span>
+      <span class="ghost b" aria-hidden="true">QUANTUM PROOF</span>
+    </h1>
+    <p class="lede">The timeline was told to upgrade its cryptography. It responded by adding the word "quantum" to everything. So did we. This is the coin for that.</p>
+
+    <div class="ca">
+      <span class="lbl">Contract</span>
+      <code id="caText">5c5BnvTXEK5wRygmNYku65wMAKfKxXJvACFjdU1dpump</code>
+      <button type="button" class="btn small line" id="caCopy">Copy</button>
+    </div>
+
+    <div class="live" aria-live="polite">
+      <div><span>Status</span><b id="lvStatus">Not live yet</b></div>
+      <div><span>Price</span><b id="lvPrice">&mdash;</b></div>
+      <div><span>Market cap</span><b id="lvCap">&mdash;</b></div>
+      <div><span>24h volume</span><b id="lvVol">&mdash;</b></div>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="https://pump.fun/coin/5c5BnvTXEK5wRygmNYku65wMAKfKxXJvACFjdU1dpump">Buy on pump.fun</a>
+      <a class="btn line" href="https://dexscreener.com/solana/5c5BnvTXEK5wRygmNYku65wMAKfKxXJvACFjdU1dpump">Chart</a>
+      <a class="btn line" href="#lab">Run the tests</a>
+    </div>
+
+    <div class="post">
+      <q>Very important to upgrade your cryptography. Older protocols are no longer secure.</q>
+      <cite>Elon Musk on X, Dec 2, 2026, 9:18 PM PT, linking an NSA press release &middot; <a href="https://x.com/elonmusk/status/2128358091607642482">see the post</a> &middot; not affiliated with this page</cite>
+    </div>
+  </div>
+</header>
+
+<div class="tape" aria-hidden="true">
+  <div>
+    <span>Upgrade your cryptography</span><b>Qubits warming up</b><span>Both safe and not safe</span><b>Do not observe the chart</b><span>Post-quantum since 9:19 PM</span><b>Lattices, apparently</b><span>Your uncle's Facebook is fine</span><b>Schr&ouml;dinger's bag</b>
+    <span>Upgrade your cryptography</span><b>Qubits warming up</b><span>Both safe and not safe</span><b>Do not observe the chart</b><span>Post-quantum since 9:19 PM</span><b>Lattices, apparently</b><span>Your uncle's Facebook is fine</span><b>Schr&ouml;dinger's bag</b>
+  </div>
+</div>
+
+<section class="sec" id="lab">
+  <div class="inner">
+    <div class="tag">The lab</div>
+    <h2>Rigorous testing by people with no equipment</h2>
+    <div class="bento">
+
+      <div class="cell">
+        <h3>Is your wallet quantum proof?</h3>
+        <div class="both" id="both" aria-live="polite">
+          <span class="yes">YES</span><span class="no">NO</span><span class="pick" id="pick" style="opacity:0"></span>
+        </div>
+        <p class="dim">It is both until somebody checks. We recommend nobody checks.</p>
+        <div class="row">
+          <button type="button" class="btn small" id="observe">Check anyway</button>
+          <button type="button" class="btn small line" id="unobserve">Stop looking</button>
+        </div>
+        <div class="readout" id="walletOut">Status: unobserved. Vibes: intact.</div>
+      </div>
+
+      <div class="cell">
+        <h3>Password strength, by a quantum computer we do not own</h3>
+        <p class="dim">Type anything. Not your real password. Nothing leaves this page, which already beats the group chat.</p>
+        <form class="row" id="pwForm">
+          <input type="text" id="pw" autocomplete="off" spellcheck="false" placeholder="hunter2" aria-label="A pretend password">
+          <button type="submit" class="btn small" id="measure">Measure it</button>
+        </form>
+        <div class="readout" id="pwOut" aria-live="polite">Awaiting a password. The qubits are warming up. They are always warming up.</div>
+      </div>
+
+      <div class="cell ok">
+        <h3>Certified quantum proof</h3>
+        <ul>
+          <li>A sticky note on your monitor. No known qubit can read handwriting that bad.</li>
+          <li>A wallet with nothing in it. They cannot take what the chart already took.</li>
+          <li>The password you forgot. If you can't get in, neither can physics.</li>
+          <li>Cash in a shoebox. Vulnerable only to classical attacks, such as your cousin.</li>
+        </ul>
+      </div>
+
+      <div class="cell bad">
+        <h3>Not quantum proof</h3>
+        <ul>
+          <li>The password you have used on everything since high school.</li>
+          <li>The seed phrase screenshot sitting in your camera roll.</li>
+          <li>Any plan that begins "I'll sell at the top".</li>
+          <li>Your patience, which collapses on observation.</li>
+        </ul>
+      </div>
+
+      <div class="cell third"><h3>Chain</h3><div class="stat">Solana</div><p class="dim">Launched on pump.fun.</p></div>
+      <div class="cell third"><h3>Utility</h3><div class="stat">None</div><p class="dim">Stated plainly, so nobody can say we hid it.</p></div>
+      <div class="cell third"><h3>Roadmap</h3><div class="stat">Also none</div><p class="dim">Phase 1 was this website. There is no phase 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hour">
+  <div class="inner">
+    <div class="tag">Dramatization</div>
+    <h2>The first hour, as we imagine it</h2>
+    <p class="sub">Any resemblance to your feed is because your feed is like this.</p>
+    <ol class="log">
+      <li><time>9:18 PM</time><span>The post goes up. Somewhere, a cryptographer who has been saying this since 2016 puts down their tea.</span></li>
+      <li><time>9:19 PM</time><span>Four hundred accounts add "post-quantum" to their bio, between "builder" and "dad".</span></li>
+      <li><time>9:21 PM</time><span>The first coin with "quantum" in the name launches. It is not the last. We would know.</span></li>
+      <li><time>9:26 PM</time><span>A man who spelled it "cryptografy" at noon posts a 31-part thread on lattices.</span></li>
+      <li><time>9:34 PM</time><span>A project announces it was "always quantum proof". The whitepaper was last edited at 9:33.</span></li>
+      <li><time>9:41 PM</time><span>Someone asks if their hardware wallet needs a bigger battery now.</span></li>
+      <li><time>9:52 PM</time><span>Your uncle texts: "is my Facebook ok". His password is his own name and has been since 2009.</span></li>
+      <li><time>10:18 PM</time><span>Everyone agrees this is serious and changes nothing. Upgrade complete.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="cert">
+  <div class="inner">
+    <div class="tag">Get certified</div>
+    <h2>Your official certificate of quantum proofness</h2>
+    <p class="sub">Issued instantly by a lab with no equipment. Recognized by nobody. Post it anyway.</p>
+    <div class="cert">
+      <div class="ctl">
+        <form class="row" id="certForm">
+          <input type="text" id="certName" maxlength="24" autocomplete="off" spellcheck="false" placeholder="@yourhandle" aria-label="Your name or handle">
+          <button type="submit" class="btn small" id="certMake">Certify me</button>
+        </form>
+        <div class="row">
+          <button type="button" class="btn small line" id="certSave">Save image</button>
+          <a class="btn small line" id="certPost" href="https://x.com/intent/post?text=I%20am%20officially%20Quantum%20Proof.%20(Not%20really.)%20quantproof.us">Post on X</a>
+        </div>
+        <p class="dim" id="certNote">Saving works on quantproof.us. If the button does nothing here, press and hold the image to save it.</p>
+      </div>
+      <canvas id="certCanvas" width="1200" height="675" role="img" aria-label="Certificate of quantum proofness"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="buy">
+  <div class="inner">
+    <div class="tag">How to buy</div>
+    <h2>Four steps, zero physics degrees</h2>
+    <ol class="steps">
+      <li><strong>Get a Solana wallet</strong><span>Phantom or Solflare both work. Write the seed phrase on paper. Paper is quantum proof.</span></li>
+      <li><strong>Add some SOL</strong><span>Buy it on an exchange and send it to your wallet. Only what you can afford to lose.</span></li>
+      <li><strong>Check the contract</strong><span>Copy it from this page and make sure it matches character for character. Fakes copy the name, not the address.</span></li>
+      <li><strong>Swap on pump.fun</strong><span>Paste the contract, pick an amount, confirm. Then stop observing the chart.</span></li>
+    </ol>
+    <div class="ca">
+      <span class="lbl">Contract</span>
+      <code>5c5BnvTXEK5wRygmNYku65wMAKfKxXJvACFjdU1dpump</code>
+      <button type="button" class="btn small line" id="caCopy2">Copy</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="inner">
+    <div class="tag">Questions the timeline is asking</div>
+    <h2>Answers, mostly honest</h2>
+    <div class="faq">
+      <details open><summary>Is this coin actually quantum proof?</summary><p>No. It is a memecoin. It is barely gravity proof. The name is the joke.</p></details>
+      <details><summary>Is my bag safe?</summary><p>From quantum computers, yes, for now. From you, no. It never was.</p></details>
+      <details><summary>When do quantum computers break everything?</summary><p>Experts say somewhere between "years away" and "the week after you finally buy".</p></details>
+      <details><summary>Did Elon Musk or the NSA make this?</summary><p>No. Nobody named on this page has anything to do with it. We read a post and laughed.</p></details>
+      <details><summary>What do I actually do about quantum computers tonight?</summary><p>The boring true answer: keep your apps and devices updated, because the people who make them do the switching. Then go to sleep.</p></details>
+    </div>
+    <div class="warn">
+      <strong>Read this part</strong>
+      <p>Quantum Proof is a memecoin made for fun. It has no utility, no team promises and no expectation of profit. Memecoins can go to zero fast. Don't put in money you need.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <span>quantproof.us &middot; Parody. Made to laugh at a busy night on the timeline.</span>
+    <span>Not affiliated with, endorsed by, or written by Elon Musk, X, or the NSA. Not security advice. Not financial advice. Not even good physics.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  var CA = '5c5BnvTXEK5wRygmNYku65wMAKfKxXJvACFjdU1dpump';
+
+  // Copy the contract. Falls back to selecting the text where the clipboard is refused.
+  function wireCopy(id) {
+    var b = document.getElementById(id);
+    b.addEventListener('click', function () {
+      var done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+      var fallback = function () {
+        var code = b.parentNode.querySelector('code'), r = document.createRange();
+        r.selectNodeContents(code); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        done('Selected');
+      };
+      try { navigator.clipboard.writeText(CA).then(function () { done('Copied'); }, fallback); } catch (e) { fallback(); }
+    });
+  }
+  wireCopy('caCopy'); wireCopy('caCopy2');
+
+  // Live numbers from DexScreener once the token trades. Stays "Not live yet" until then, or where the request is blocked.
+  var money = function (n) { n = Number(n); if (!isFinite(n)) return '—'; if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B'; if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M'; if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K'; return '$' + n.toFixed(0); };
+  function live() {
+    try {
+      fetch('https://api.dexscreener.com/latest/dex/tokens/' + CA).then(function (r) { return r.json(); }).then(function (d) {
+        var ps = (d && d.pairs) || []; if (!ps.length) return;
+        ps.sort(function (a, b) { return ((b.liquidity || {}).usd || 0) - ((a.liquidity || {}).usd || 0); });
+        var p = ps[0], st = document.getElementById('lvStatus');
+        st.textContent = 'Live'; st.className = 'on';
+        document.getElementById('lvPrice').textContent = p.priceUsd ? '$' + Number(p.priceUsd).toPrecision(3) : '—';
+        document.getElementById('lvCap').textContent = money(p.marketCap || p.fdv);
+        document.getElementById('lvVol').textContent = money((p.volume || {}).h24);
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  live(); setInterval(live, 30000);
+
+  // Hero field: every particle is in two places (cyan and magenta) until the pointer "observes" it.
+  (function () {
+    var c = document.getElementById('field'), x = c.getContext('2d'), W = 0, H = 0, pts = [], mx = -9999, my = -9999;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function size() {
+      var r = c.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+      var n = Math.round(Math.min(90, W * H / 14000)); pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, s: 6 + Math.random() * 16, r: 1 + Math.random() * 2.2, ph: Math.random() * 6.28 });
+    }
+    function draw(t) {
+      x.clearRect(0, 0, W, H); x.globalCompositeOperation = 'lighter';
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i]; p.x += p.vx; p.y += p.vy;
+        if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+        var dx = p.x - mx, dy = p.y - my, near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 170);
+        var split = p.s * (1 - near) * (0.6 + 0.4 * Math.sin(t / 900 + p.ph));
+        x.fillStyle = 'rgba(83,224,255,.75)'; x.beginPath(); x.arc(p.x - split, p.y, p.r, 0, 6.28); x.fill();
+        x.fillStyle = 'rgba(255,98,207,.75)'; x.beginPath(); x.arc(p.x + split, p.y, p.r, 0, 6.28); x.fill();
+        x.strokeStyle = 'rgba(163,171,217,' + (0.10 * (1 - near)) + ')'; x.beginPath(); x.moveTo(p.x - split, p.y); x.lineTo(p.x + split, p.y); x.stroke();
+      }
+      if (!still) requestAnimationFrame(draw);
+    }
+    var hero = document.getElementById('top');
+    hero.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', function () { mx = my = -9999; });
+    window.addEventListener('resize', function () { size(); if (still) draw(0); });
+    size(); if (still) draw(0); else requestAnimationFrame(draw);
+  })();
+
+  // Certificate: drawn on a canvas so it can be saved and posted.
+  (function () {
+    var cv = document.getElementById('certCanvas'), g = cv.getContext('2d'), nameEl = document.getElementById('certName');
+    var ratings = ['Both secure and not secure', 'Post-quantum since 9:19 PM', 'Unobserved, therefore fine', 'Cracked, but confidently', 'Lattice-adjacent', 'Barely gravity proof'];
+    var rating = ratings[0], serial = 'QP-000000';
+    function fit(text, font, max, size) { do { g.font = font.replace('%', size); size -= 2; } while (g.measureText(text).width > max && size > 14); }
+    function draw() {
+      var who = (nameEl.value || '').trim() || '@yourhandle', D = '"Unbounded","Arial Black",sans-serif', M = '"DM Mono",Consolas,monospace', B = '"Instrument Sans","Segoe UI",sans-serif';
+      g.fillStyle = '#0b0e2a'; g.fillRect(0, 0, 1200, 675);
+      g.lineWidth = 3; g.strokeStyle = '#53e0ff'; g.strokeRect(30, 30, 1132, 607); g.strokeStyle = '#ff62cf'; g.strokeRect(38, 38, 1132, 607);
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = '#ffd84a'; g.font = '500 20px ' + M; g.fillText('CERTIFICATE OF QUANTUM PROOFNESS', 84, 112);
+      g.fillStyle = '#a3abd9'; g.font = '400 26px ' + B; g.fillText('This certifies that', 84, 196);
+      fit(who, '800 %px ' + D, 1030, 92);
+      g.fillStyle = '#53e0ff'; g.fillText(who, 80, 300); g.fillStyle = '#ff62cf'; g.fillText(who, 88, 304); g.fillStyle = '#eef0ff'; g.fillText(who, 84, 302);
+      g.fillStyle = '#eef0ff'; g.font = '400 28px ' + B;
+      g.fillText('has fully upgraded their cryptography', 84, 372); g.fillText('by reading one post.', 84, 410);
+      g.fillStyle = '#a3abd9'; g.font = '500 18px ' + M; g.fillText('RATING', 84, 492);
+      g.fillStyle = '#ffd84a'; g.font = '500 34px ' + D; g.fillText(rating, 84, 536);
+      g.fillStyle = '#a3abd9'; g.font = '400 18px ' + M;
+      g.fillText('Issued by a lab with no equipment  ·  ' + serial, 84, 598);
+      g.textAlign = 'right'; g.fillStyle = '#eef0ff'; g.font = '800 26px ' + D; g.fillText('quantproof.us', 1116, 112);
+      g.fillStyle = '#a3abd9'; g.font = '400 16px ' + M; g.fillText('Parody. Not a real certificate.', 1116, 598);
+    }
+    function issue() { rating = pick(ratings); serial = 'QP-' + String(Math.floor(Math.random() * 900000) + 100000); draw(); }
+    document.getElementById('certForm').addEventListener('submit', function (e) { e.preventDefault(); issue(); });
+    nameEl.addEventListener('input', draw);
+    document.getElementById('certSave').addEventListener('click', function () {
+      try { cv.toBlob(function (b) { if (!b) return; var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'quantum-proof-certificate.png'; document.body.appendChild(a); a.click(); a.remove(); }, 'image/png'); } catch (e) {}
+    });
+    draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  })();
+
+  // Headline: tapping "observes" it on touch screens (hover does it on desktop).
+  var h = document.getElementById('headline');
+  h.addEventListener('click', function () { h.classList.toggle('seen'); });
+  h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.classList.toggle('seen'); } });
+
+  // Wallet: both answers until checked.
+  var both = document.getElementById('both'), pickEl = document.getElementById('pick'), wOut = document.getElementById('walletOut');
+  var verdicts = [
+    ['YES', 'var(--state-a)', 'Collapsed to <b>YES</b>. Nothing in there to steal. Flawless security model.'],
+    ['NO', 'var(--state-b)', 'Collapsed to <b>NO</b>. You looked. This is on you.'],
+    ['YES', 'var(--state-a)', 'Collapsed to <b>YES</b>. You lost the seed phrase in 2021. Unbreakable.'],
+    ['NO', 'var(--state-b)', 'Collapsed to <b>NO</b>. To be fair it wasn\'t regular-proof either.'],
+    ['MAYBE', 'var(--hazard)', 'Collapsed to <b>MAYBE</b>. That isn\'t supposed to happen. Please stop touching things.']
+  ];
+  document.getElementById('observe').addEventListener('click', function () {
+    var v = pick(verdicts);
+    pickEl.textContent = v[0]; pickEl.style.color = v[1];
+    both.classList.add('done'); wOut.innerHTML = v[2];
+  });
+  document.getElementById('unobserve').addEventListener('click', function () {
+    both.classList.remove('done'); pickEl.textContent = '';
+    wOut.textContent = 'Status: unobserved. Vibes: restored.';
+  });
+
+  // Password: a very serious measurement.
+  var out = document.getElementById('pwOut'), pw = document.getElementById('pw');
+  var generic = [
+    'Cracked in <b>0.0000003 seconds</b>. By a regular laptop. The quantum computer didn\'t have to get up.',
+    'Estimated time to crack: <b>one qubit, one lunch break</b>.',
+    'Secure and not secure <b>at the same time</b>. Congratulations, you invented a new problem.',
+    'Our machine returned <b>"lol"</b>. We are told this is a valid quantum state.',
+    'Strength: <b>post-quantum</b>. Meaning it will be dealt with after the quantum part.'
+  ];
+  document.getElementById('pwForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var s = pw.value, l = s.toLowerCase(), msg;
+    if (!s.trim()) msg = 'An empty password. <b>Bold.</b> Technically nothing to crack.';
+    else if (/password|1234|qwerty|hunter2|letmein/.test(l)) msg = 'Cracked <b>before you finished typing</b>. No quantum required. No computer required.';
+    else if (/quantum|qubit/.test(l)) msg = 'Putting "quantum" in the password does not make it quantum proof. <b>Same goes for the coin.</b>';
+    else if (/elon|doge|moon|pump/.test(l)) msg = 'Cracked by <b>everyone who has ever met you</b>.';
+    else if (s.length >= 20) msg = 'That is <b>' + s.length + ' characters</b>. Safe from quantum computers and also from you remembering it.';
+    else msg = pick(generic);
+    out.innerHTML = msg;
+  });
+})();
+</script>
+
+</body>
+</html>
